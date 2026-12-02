@@ -3,73 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aung Myat Thu(Mobile)</title>
-
+  <title>Aung Myat Thu (Mobile)</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      font-family: Arial, sans-serif;
-      background: #111827;
-      color: white;
-      text-align: center;
-      padding: 30px 15px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
     }
-
     .card {
-      max-width: 350px;
-      margin: auto;
-      background: #1f2937;
-      padding: 30px 20px;
-      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
-
     .avatar {
-      width: 100px;
-      height: 100px;
-      background: #7c3aed;
+      width: 84px;
+      height: 84px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
       border-radius: 50%;
-      margin: auto;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
     }
-
-    h1 {
-      margin-top: 20px;
-    }
-
-    p {
-      color: #d1d5db;
-    }
-
-    a {
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 13.5px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.5; }
+    .btn-list { display: flex; flex-direction: column; gap: 11px; }
+    .btn {
       display: block;
-      background: #7c3aed;
-      color: white;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
       text-decoration: none;
-      padding: 14px;
-      margin: 12px 0;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .call { background: #10b981; }
+    .viber { background: #7360f2; }
+    .tiktok { background: #111827; border: 1px solid #374151; }
+    .facebook { background: #1877f2; }
+    .telegram { background: #0088cc; }
+    .kpay { background: #0054a6; }
+    .wechat { background: #07c160; }
+
+    /* QR Modal Pop-up */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 24px 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+    }
+    .modal-box h3 { margin-bottom: 14px; font-size: 18px; }
+    .modal-box img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .close-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
       border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
     }
   </style>
 </head>
-
 <body>
+
   <div class="card">
+    <div class="avatar">AMT</div>
+    <h1>Aung Myat Thu (Mobile)</h1>
+    <p class="subtitle">ဖုန်းရောင်း/ဝယ်/လဲလှယ် & ပြုပြင်ရေး<br>အိမ်တိုင်ရာရောက် ယူဆောင်ပေးခြင်း</p>
 
-    <div class="avatar">👤</div>
-
-    <h1>My Business Card</h1>
-    <p>Welcome to my personal profile</p>
-
-    <a href="https://github.com/">GitHub</a>
-
-    <a href="https://facebook.com/">Facebook</a>
-
-    <a href="https://t.me/">Telegram</a>
-
-    <a href="tel:+959772401300">Call Me</a>
-
+    <div class="btn-list">
+      <a href="tel:09772401300" class="btn call">📞 Call Me (09-772 401 300)</a>
+      <a href="viber://chat?number=%2B959772401300" class="btn viber">💬 Viber ဖြင့် ဆက်သွယ်ရန်</a>
+      <a href="https://www.tiktok.com/@ကိုယ့်TikTokUsername" target="_blank" class="btn tiktok">🎵 TikTok</a>
+      <a href="https://www.facebook.com/ကိုယ့်FacebookLink" target="_blank" class="btn facebook">📘 Facebook</a>
+      <a href="https://t.me/+959772401300" target="_blank" class="btn telegram">✈️ Telegram</a>
+      <button onclick="showQR('KPay QR Code', 'kpay.jpg')" class="btn kpay">💳 KPay QR ကြည့်ရန်</button>
+      <button onclick="showQR('WeChat QR Code', 'wechat.jpg')" class="btn wechat">💚 WeChat QR ကြည့်ရန်</button>
+    </div>
   </div>
+
+  <!-- QR Code ပြသမည့် Pop-up -->
+  <div id="qrModal" class="modal" onclick="closeQR()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="qrTitle">QR Code</h3>
+      <img id="qrImage" src="" alt="QR Code">
+      <br>
+      <button class="close-btn" onclick="closeQR()">ပိတ်မည်</button>
+    </div>
+  </div>
+
+  <script>
+    function showQR(title, imgSrc) {
+      document.getElementById('qrTitle').innerText = title;
+      document.getElementById('qrImage').src = imgSrc;
+      document.getElementById('qrModal').style.display = 'flex';
+    }
+    function closeQR() {
+      document.getElementById('qrModal').style.display = 'none';
+    }
+  </script>
+
 </body>
 </html>
