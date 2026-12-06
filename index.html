@@ -1,148 +1,110 @@
-<!DOCTYPE html>
-<html lang="my">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aung Myat Thu (Mobile)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      width: 100%;
-      max-width: 400px;
-      padding: 30px 22px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-    .avatar {
-      width: 84px;
-      height: 84px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      border-radius: 50%;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-    }
-    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .subtitle { font-size: 13.5px; color: #cbd5e1; margin-bottom: 22px; line-height: 1.5; }
-    .btn-list { display: flex; flex-direction: column; gap: 11px; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 15px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); opacity: 0.9; }
-    .call { background: #10b981; }
-    .viber { background: #7360f2; }
-    .tiktok { background: #111827; border: 1px solid #374151; }
-    .facebook { background: #1877f2; }
-    .telegram { background: #0088cc; }
-    .kpay { background: #0054a6; }
-    .wechat { background: #07c160; }
 
-    /* QR Modal Pop-up */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-box {
-      background: #ffffff;
-      color: #0f172a;
-      padding: 24px 20px;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 320px;
-      text-align: center;
-    }
-    .modal-box h3 { margin-bottom: 14px; font-size: 18px; }
-    .modal-box img {
-      width: 100%;
-      max-width: 240px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 16px;
-    }
-    .close-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 10px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-  </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aung Myat Thu Mobile</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:30px 16px;
+  background:#090611;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+.card{
+  max-width:390px;
+  margin:auto;
+  padding:28px 22px;
+  border:1px solid #7042a5;
+  border-radius:24px;
+  background:linear-gradient(145deg,#211334,#100c1c);
+  box-shadow:0 0 30px #7029a544;
+  text-align:center;
+}
+.logo{
+  width:105px;height:105px;
+  border-radius:22px;
+  background:#392052;
+  border:2px solid #b77aff;
+  display:flex;align-items:center;
+  justify-content:center;
+  margin:auto;
+  font-size:34px;
+  font-weight:bold;
+  color:#d9b5ff;
+}
+h1{font-size:25px;color:#d9b5ff;margin-bottom:5px}
+.subtitle{color:#c4a8df;font-size:13px}
+.line{border:0;border-top:1px solid #51336d;margin:25px 0}
+.btn{
+  display:block;
+  padding:15px;
+  margin:13px 0;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(90deg,#7028b5,#a34ee0);
+  font-weight:bold;
+}
+.btn:active{opacity:.8}
+.wechat{
+  background:#087d55;
+}
+.qr{
+  width:100%;
+  max-width:260px;
+  margin:15px auto;
+  border-radius:12px;
+}
+.footer{color:#9c85ae;font-size:12px;margin-top:25px}
+</style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="avatar">AMT</div>
-    <h1>Aung Myat Thu (Mobile)</h1>
-    <p class="subtitle">ဖုန်းရောင်း/ဝယ်/လဲလှယ် & ပြုပြင်ရေး<br>အိမ်တိုင်ရာရောက် ယူဆောင်ပေးခြင်း</p>
+<div class="card">
 
-    <div class="btn-list">
-      <a href="tel:09772401300" class="btn call">📞 Call Me (09-772 401 300)</a>
-      <a href="viber://chat?number=%2B959772401300" class="btn viber">💬 Viber ဖြင့် ဆက်သွယ်ရန်</a>
-      <a href="https://www.tiktok.com/@ကိုယ့်TikTokUsername" target="_blank" class="btn tiktok">🎵 TikTok</a>
-      <a href="https://www.facebook.com/ကိုယ့်FacebookLink" target="_blank" class="btn facebook">📘 Facebook</a>
-      <a href="https://t.me/+959772401300" target="_blank" class="btn telegram">✈️ Telegram</a>
-      <button onclick="showQR('KPay QR Code', 'kpay.jpg')" class="btn kpay">💳 KPay QR ကြည့်ရန်</button>
-      <button onclick="showQR('WeChat QR Code', 'wechat.jpg')" class="btn wechat">💚 WeChat QR ကြည့်ရန်</button>
-    </div>
+  <div class="logo">AMT</div>
+
+  <h1>Aung Myat Thu</h1>
+  <div class="subtitle">
+    MOBILE SALES & SERVICE<br>
+    LASHIO
   </div>
 
-  <!-- QR Code ပြသမည့် Pop-up -->
-  <div id="qrModal" class="modal" onclick="closeQR()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 id="qrTitle">QR Code</h3>
-      <img id="qrImage" src="" alt="QR Code">
-      <br>
-      <button class="close-btn" onclick="closeQR()">ပိတ်မည်</button>
-    </div>
+  <hr class="line">
+
+  <a class="btn" href="tel:+959772401300">
+    ☎ Call Now
+  </a>
+
+  <a class="btn" href="https://t.me/aung668877">
+    ✈ Telegram
+  </a>
+
+  <a class="btn" href="https://www.tiktok.com/@amtmobilelashio">
+    ♪ TikTok
+  </a>
+
+  <a class="btn wechat" href="#wechat">
+    WeChat QR Code
+  </a>
+
+  <hr class="line">
+
+  <h3 id="wechat">Connect on WeChat</h3>
+  <p class="subtitle">Scan QR Code to add me</p>
+
+  <img class="qr"
+       src="wechat-qr.jpg"
+       alt="WeChat QR Code">
+
+  <div class="footer">
+    © Aung Myat Thu Mobile Lashio
   </div>
 
-  <script>
-    function showQR(title, imgSrc) {
-      document.getElementById('qrTitle').innerText = title;
-      document.getElementById('qrImage').src = imgSrc;
-      document.getElementById('qrModal').style.display = 'flex';
-    }
-    function closeQR() {
-      document.getElementById('qrModal').style.display = 'none';
-    }
-  </script>
-
+</div>
 </body>
 </html>
